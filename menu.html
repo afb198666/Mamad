@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>منو | مامَد</title>
+  <meta name="description" content="منوی مامَد از ویترین رستوران: لقمه ۴ تا ۱۰ تکه، نوشابه، دوغ و آب معدنی.">
+  <meta name="theme-color" content="#2f5fe0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="header">
+    <div class="steel-cap" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>مامَد</strong><span>سفارش قبل از رسیدن</span></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="اصلی">
+          <a href="index.html">خانه</a>
+          <a href="menu.html" aria-current="page">منو</a>
+          <a href="about.html">چطور کار می‌کنه؟</a>
+          <a href="order.html">ثبت سفارش</a>
+        </nav>
+        <button class="cart-btn" type="button" data-open-cart aria-label="سبد خرید">
+          سبد
+          <span class="count" data-cart-count hidden>0</span>
+        </button>
+        <button class="nav-toggle steel" type="button" aria-expanded="false" aria-label="منو"><span></span></button>
+      </div>
+    </div>
+    <div class="steel-hairline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-title">
+      <nav class="crumbs" aria-label="مسیر">
+        <a href="index.html">خانه</a><span aria-hidden="true">/</span><span>منو</span>
+      </nav>
+      <h1>منو</h1>
+      <p class="lead">منو هر بار از ویترین رستوران به‌روز می‌شود. تکه کبابتو بردار و ساعت رسیدن بده.</p>
+      <div class="filters" role="toolbar" aria-label="فیلتر دسته‌ها" data-filters></div>
+    </div>
+    <div class="wrap section-tight">
+      <div class="menu-grid" data-menu></div>
+    </div>
+  </main>
+
+  <div class="cart-backdrop" data-close-cart></div>
+  <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="سبد خرید">
+    <div class="cart-head">
+      <h2>سبد تو</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="بستن">✕</button>
+    </div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>جمع</span><span data-cart-total>۰ تومان</span></div>
+      <a class="btn btn-red btn-steel" href="order.html" style="width:100%">ادامه ثبت سفارش</a>
+    </div>
+  </aside>
+  <div class="toast" data-toast role="status"></div>
+
+  <footer class="footer">
+    <div class="steel-hairline" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <div><strong>مامَد</strong><p>منوی جوان‌پسند برای سفارش قبل از رسیدن.</p></div>
+      <div class="footer-col">
+        <span class="footer-label">دسترسی</span>
+        <a href="index.html">خانه</a>
+        <a href="order.html">ثبت سفارش</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">پشتیبانی</span>
+        <a href="tel:+982191000000">۰۲۱-۹۱۰۰۰۰۰۰</a>
+      </div>
+    </div>
+    <div class="wrap"><small>© مامَد</small></div>
+  </footer>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

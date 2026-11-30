@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مامَد | سفارش غذا قبل از رسیدن</title>
+  <meta name="description" content="با مامَد قبل از رسیدن سفارش بده؛ وقتی می‌رسی غذا آماده‌ست. منوی جوان‌پسند، تحویل حضوری سریع.">
+  <meta name="theme-color" content="#2f5fe0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/textures/brushed-steel.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="header">
+    <div class="steel-cap" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>مامَد</strong>
+          <span>سفارش قبل از رسیدن</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="اصلی">
+          <a href="index.html" aria-current="page">خانه</a>
+          <a href="menu.html">منو</a>
+          <a href="about.html">چطور کار می‌کنه؟</a>
+          <a href="order.html">ثبت سفارش</a>
+        </nav>
+        <button class="cart-btn" type="button" data-open-cart aria-label="سبد خرید">
+          سبد
+          <span class="count" data-cart-count hidden>0</span>
+        </button>
+        <button class="nav-toggle steel" type="button" aria-expanded="false" aria-label="منو"><span></span></button>
+      </div>
+    </div>
+    <div class="steel-hairline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <div class="kicker"><i class="steel" aria-hidden="true"></i> پیش‌سفارش باحال برای قبل از رسیدن</div>
+          <h1>بیا، کباب آماده‌ست</h1>
+          <p>لول‌کبابتو انتخاب کن، ساعت رسیدن بزن، وقتی رسیدی آماده‌ست.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red btn-steel" href="menu.html">منو رو باز کن</a>
+            <a class="btn btn-ghost" href="order.html">ثبت سریع سفارش</a>
+          </div>
+        </div>
+        <aside class="hero-panel rivet" aria-label="نمونه زمان‌بندی">
+          <div class="hero-panel-inner">
+            <span class="chip-steel"><b>Ready</b> وقتی می‌رسی</span>
+            <h2>الان سفارش بده</h2>
+            <p style="margin:0;color:var(--muted);font-weight:600">میانگین آماده‌سازی شعبه‌های مامَد</p>
+            <div class="eta-row">
+              <div class="eta-card"><b>۱۲–۱۸ دقیقه</b><span>میانگین آماده‌سازی تا رسیدن تو</span></div>
+            </div>
+            <a class="btn btn-blue btn-steel" href="menu.html">انتخاب از منو</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="steel-bar" aria-hidden="true"></div>
+            <h2>۳ قدم تا کباب داغ</h2>
+            <p class="lead">سریع و بی‌دردسر؛ مخصوص وقتی وقت نداری ولی گرسنه‌ای.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num blue">۱</div>
+            <h3>منو را بزن</h3>
+            <p>لقمه، نوشابه، دوغ و آب معدنی را انتخاب کن.</p>
+          </article>
+          <article class="step">
+            <div class="num red">۲</div>
+            <h3>ساعت رسیدن بگو</h3>
+            <p>ما تایم آماده‌سازی را با رسیدن تو هماهنگ می‌کنیم.</p>
+          </article>
+          <article class="step">
+            <div class="num blue">۳</div>
+            <h3>بیا و بردار</h3>
+            <p>سفارشت روی کانتر آماده‌ست؛ فقط کد یا اسمت را بگو.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>پیشنهاد الان</h2>
+            <p class="lead">همین‌ها رو بیشتر سفارش می‌دن قبل از رسیدن.</p>
+          </div>
+          <a class="btn btn-soft" href="menu.html">همه منو</a>
+        </div>
+        <div class="menu-grid" data-home-menu>
+          <p class="cart-empty">در حال دریافت پیشنهادها…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-backdrop" data-close-cart></div>
+  <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="سبد خرید">
+    <div class="cart-head">
+      <h2>سبد تو</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="بستن">✕</button>
+    </div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>جمع</span><span data-cart-total>۰ تومان</span></div>
+      <a class="btn btn-red btn-steel" href="order.html" style="width:100%">ادامه ثبت سفارش</a>
+    </div>
+  </aside>
+
+  <div class="toast" data-toast role="status"></div>
+
+  <footer class="footer">
+    <div class="steel-hairline" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>مامَد</strong>
+        <p>وب‌اپ سفارش غذا قبل از رسیدن — آبی درباری روشن، طلایی و نقره‌ای براق.</p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">دسترسی</span>
+        <a href="menu.html">منو</a>
+        <a href="about.html">چطور کار می‌کنه؟</a>
+        <a href="order.html">ثبت سفارش</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-label">پشتیبانی</span>
+        <a href="tel:+982191000000">۰۲۱-۹۱۰۰۰۰۰۰</a>
+        <span>۱۰ تا ۲۳ · همه‌روزه</span>
+      </div>
+    </div>
+    <div class="wrap"><small>© مامَد</small></div>
+  </footer>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

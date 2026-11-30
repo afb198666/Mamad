@@ -1,0 +1,101 @@
+[
+  {
+    "id": "2c8dac69-04ba-5447-8f5e-fcfe10e8e137",
+    "name": "لقمه ۴ تکه",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 450000,
+    "img": "assets/images/2c8dac69-04ba-5447-8f5e-fcfe10e8e137.png",
+    "hot": false
+  },
+  {
+    "id": "49e3b7f6-9208-5c28-896f-1f3b4717d50e",
+    "name": "لقمه ۶ تکه",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 550000,
+    "img": "assets/images/49e3b7f6-9208-5c28-896f-1f3b4717d50e.png",
+    "hot": false
+  },
+  {
+    "id": "40771457-aab5-528d-936c-118e124b6602",
+    "name": "نوشابه شیشه نوستالژی",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 100000,
+    "img": "assets/images/40771457-aab5-528d-936c-118e124b6602.png",
+    "hot": true
+  },
+  {
+    "id": "6ef75cca-276b-5819-ba9f-c28f5218c547",
+    "name": "دوغ آبعلی شیشه ای",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 100000,
+    "img": "assets/images/6ef75cca-276b-5819-ba9f-c28f5218c547.png",
+    "hot": false
+  },
+  {
+    "id": "1649430d-8d44-5a92-9d9e-0ac367798b12",
+    "name": "آب معدنی کوچک",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 25000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "8ae6c344-e063-5caa-9f8b-35e428ba7c4d",
+    "name": "تکه اضافه",
+    "cat": "لول کباب",
+    "desc": "لول کباب — سفارش قبل از رسیدن",
+    "price": 50000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "8add39ba-4b38-574d-b88d-4110da1727f1",
+    "name": "لقمه ۵ تکه",
+    "cat": "خاص",
+    "desc": "خاص — سفارش قبل از رسیدن",
+    "price": 500000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "93db3a6e-376f-5ae7-a894-b2d03389732c",
+    "name": "لقمه ۷ تکه",
+    "cat": "خاص",
+    "desc": "خاص — سفارش قبل از رسیدن",
+    "price": 600000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "ab8b041e-e363-5df7-953b-1d0e48f9b9f6",
+    "name": "لقمه ۸ تکه",
+    "cat": "خاص",
+    "desc": "خاص — سفارش قبل از رسیدن",
+    "price": 650000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "6ea8b0b5-68eb-5750-8681-b0fd66021b2d",
+    "name": "لقمه ۹ تکه",
+    "cat": "خاص",
+    "desc": "خاص — سفارش قبل از رسیدن",
+    "price": 700000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  },
+  {
+    "id": "6250ae86-f277-573c-a2ae-3986f7a66fdf",
+    "name": "لقمه ۱۰ تکه",
+    "cat": "خاص",
+    "desc": "خاص — سفارش قبل از رسیدن",
+    "price": 750000,
+    "img": "assets/images/1649430d-8d44-5a92-9d9e-0ac367798b12.png",
+    "hot": false
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "mamad",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mamad — youth food pre-order web app",
+  "scripts": {
+    "dev": "node server/order-proxy.js",
+    "start": "node server/order-proxy.js",
+    "dev:static": "npx --yes serve -l 3000"
+  }
+}

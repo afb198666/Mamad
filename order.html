@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ثبت سفارش | مامَد</title>
+  <meta name="description" content="ثبت سفارش مامَد با ساعت رسیدن؛ غذا وقتی می‌رسی آماده‌ست.">
+  <meta name="theme-color" content="#2f5fe0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="header">
+    <div class="steel-cap" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>مامَد</strong><span>سفارش قبل از رسیدن</span></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" aria-label="اصلی">
+          <a href="index.html">خانه</a>
+          <a href="menu.html">منو</a>
+          <a href="about.html">چطور کار می‌کنه؟</a>
+          <a href="order.html" aria-current="page">ثبت سفارش</a>
+        </nav>
+        <button class="cart-btn" type="button" data-open-cart aria-label="سبد خرید">
+          سبد
+          <span class="count" data-cart-count hidden>0</span>
+        </button>
+        <button class="nav-toggle steel" type="button" aria-expanded="false" aria-label="منو"><span></span></button>
+      </div>
+    </div>
+    <div class="steel-hairline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-title">
+      <nav class="crumbs" aria-label="مسیر">
+        <a href="index.html">خانه</a><span aria-hidden="true">/</span><span>ثبت سفارش</span>
+      </nav>
+      <h1>سفارش را قفل کن</h1>
+      <p class="lead">سفارش مستقیم در سیستم رستوران (ویترین) ثبت می‌شود. ساعت رسیدن داخل توضیحات سفارش می‌رود.</p>
+    </div>
+
+    <section class="section" style="padding-top:8px">
+      <div class="wrap checkout-grid">
+        <div class="panel steel-frame rivet">
+          <form class="panel-body" data-order-form novalidate style="position:relative">
+            <div class="hp" aria-hidden="true">
+              <label>وب‌سایت<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <label>نام
+              <input name="name" required maxlength="80" autocomplete="name" placeholder="مثلاً سارا">
+            </label>
+            <label>موبایل
+              <input name="phone" required inputmode="tel" autocomplete="tel" maxlength="16" placeholder="۰۹۱۲۱۲۳۴۵۶۷">
+            </label>
+            <label>ساعت رسیدن <span style="color:var(--muted);font-weight:600">(در توضیحات سفارش)</span>
+              <input name="arrive" type="time" required>
+            </label>
+            <label>یادداشت سفارش <span style="color:var(--muted);font-weight:600">(اختیاری)</span>
+              <textarea name="note" rows="3" maxlength="400" placeholder="مثلاً سس کم‌تر / بدون پیاز"></textarea>
+            </label>
+            <button class="btn btn-red btn-steel" type="submit">ثبت در سیستم رستوران</button>
+            <p class="form-msg form-ok" data-ok hidden tabindex="-1">سفارش ثبت شد.</p>
+            <p class="form-msg form-err" data-err hidden tabindex="-1" role="alert"></p>
+          </form>
+        </div>
+
+        <aside class="panel summary-card">
+          <div class="panel-body">
+            <h2 style="margin:0 0 12px;font-size:1.15rem">خلاصه سبد</h2>
+            <div data-order-summary></div>
+            <div class="cart-total"><span>جمع</span><span data-cart-total>۰ تومان</span></div>
+            <a class="btn btn-soft" href="menu.html" style="width:100%">ویرایش منو</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-backdrop" data-close-cart></div>
+  <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="سبد خرید">
+    <div class="cart-head">
+      <h2>سبد تو</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="بستن">✕</button>
+    </div>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>جمع</span><span data-cart-total>۰ تومان</span></div>
+      <button class="btn btn-blue" type="button" data-close-cart style="width:100%">ادامه تکمیل فرم</button>
+    </div>
+  </aside>
+  <div class="toast" data-toast role="status"></div>
+
+  <footer class="footer">
+    <div class="steel-hairline" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <div><strong>مامَد</strong><p>سفارش قبل از رسیدن، تحویل حضوری.</p></div>
+      <div class="footer-col"><span class="footer-label">دسترسی</span><a href="menu.html">منو</a><a href="about.html">راهنما</a></div>
+      <div class="footer-col"><span class="footer-label">پشتیبانی</span><a href="tel:+982191000000">۰۲۱-۹۱۰۰۰۰۰۰</a></div>
+    </div>
+    <div class="wrap"><small>© مامَد</small></div>
+  </footer>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
