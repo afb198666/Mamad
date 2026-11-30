@@ -5,8 +5,11 @@
   var RATE_KEY = "mamad_order_ts";
   var RATE_MS = 30000;
   var SHOP_ID = "61eb6208-60b9-43bc-9bc6-18e78f2d2a15";
-  var ORDER_API = "api/order";
-  var MENU_API = "api/menu";
+  var API_BASE = /\.github\.io$/i.test(location.hostname)
+    ? "https://mamad-sage.vercel.app/"
+    : "";
+  var ORDER_API = API_BASE + "api/order";
+  var MENU_API = API_BASE + "api/menu";
 
   var MENU = [];
   var MENU_CATS = [];

@@ -1,0 +1,11 @@
+android
+.git
+.github
+node_modules
+data
+*.log
+.env
+.env.*
+!.env.example
+assets/textures/brushed-steel.jpg
+tmp-*.json
