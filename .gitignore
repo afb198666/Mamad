@@ -7,3 +7,12 @@ tmp-*.json
 .env
 .env.*
 !.env.example
+data/*
+!data/.gitkeep
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+android/*.iml
+*.apk
+*.aab

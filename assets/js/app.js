@@ -5,8 +5,8 @@
   var RATE_KEY = "mamad_order_ts";
   var RATE_MS = 30000;
   var SHOP_ID = "61eb6208-60b9-43bc-9bc6-18e78f2d2a15";
-  var ORDER_API = "/api/order";
-  var MENU_API = "/api/menu";
+  var ORDER_API = "api/order";
+  var MENU_API = "api/menu";
 
   var MENU = [];
   var MENU_CATS = [];

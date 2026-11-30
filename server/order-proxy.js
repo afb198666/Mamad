@@ -6,6 +6,39 @@ const fs = require("fs");
 const path = require("path");
 const { URL } = require("url");
 
+function loadEnvFile() {
+  const envPath = path.resolve(__dirname, "..", ".env");
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line || line.charAt(0) === "#") continue;
+    const eq = line.indexOf("=");
+    if (eq < 1) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if (
+      (val.charAt(0) === '"' && val.charAt(val.length - 1) === '"') ||
+      (val.charAt(0) === "'" && val.charAt(val.length - 1) === "'")
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (!Object.prototype.hasOwnProperty.call(process.env, key)) {
+      process.env[key] = val;
+    }
+  }
+}
+
+loadEnvFile();
+
+const {
+  checkManagerAuth,
+  enqueueManagerOrder,
+  listPendingOrders,
+  ingestOrder,
+  ackOrder,
+} = require("../api/_manager-inbox");
+
 const ROOT = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 3000);
 const SHOP_ID = process.env.SHOP_ID || "61eb6208-60b9-43bc-9bc6-18e78f2d2a15";
@@ -289,6 +322,19 @@ async function handleOrder(req, res) {
       result0.result === true &&
       Number(result0.status) === 200;
 
+    if (success) {
+      try {
+        await enqueueManagerOrder({
+          name: name,
+          phone: phone,
+          rep_desc: repDesc,
+          basket: cleanBasket,
+        });
+      } catch (e) {
+        // Manager notify must not break customer order success.
+      }
+    }
+
     sendJson(res, success ? 200 : 502, {
       ok: success,
       upstreamStatus: up.statusCode,
@@ -302,6 +348,122 @@ async function handleOrder(req, res) {
       message: String(e && e.message ? e.message : e),
     });
   }
+}
+
+function managerCorsHeaders(methods) {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": methods,
+    "Access-Control-Allow-Headers": "Content-Type, X-Manager-Key",
+  };
+}
+
+async function handleManagerPending(req, res) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, managerCorsHeaders("GET, OPTIONS"));
+    res.end();
+    return;
+  }
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    sendJson(res, 405, { ok: false, error: "method_not_allowed" });
+    return;
+  }
+  const auth = checkManagerAuth(req);
+  if (!auth.ok) {
+    sendJson(res, auth.error === "manager_key_not_configured" ? 503 : 401, {
+      ok: false,
+      error: auth.error,
+    });
+    return;
+  }
+  sendJson(res, 200, { ok: true, orders: listPendingOrders() });
+}
+
+async function handleManagerAck(req, res) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, managerCorsHeaders("POST, OPTIONS"));
+    res.end();
+    return;
+  }
+  if (req.method !== "POST") {
+    sendJson(res, 405, { ok: false, error: "method_not_allowed" });
+    return;
+  }
+  const auth = checkManagerAuth(req);
+  if (!auth.ok) {
+    sendJson(res, auth.error === "manager_key_not_configured" ? 503 : 401, {
+      ok: false,
+      error: auth.error,
+    });
+    return;
+  }
+
+  let raw;
+  try {
+    raw = await readBody(req);
+  } catch (e) {
+    sendJson(res, 413, { ok: false, error: "payload_too_large" });
+    return;
+  }
+  let input;
+  try {
+    input = JSON.parse(raw || "{}");
+  } catch (e) {
+    sendJson(res, 400, { ok: false, error: "invalid_json" });
+    return;
+  }
+
+  const result = ackOrder(input && input.id);
+  if (!result.ok) {
+    sendJson(res, result.error === "not_found" ? 404 : 400, {
+      ok: false,
+      error: result.error,
+    });
+    return;
+  }
+  sendJson(res, 200, { ok: true, id: result.id });
+}
+
+async function handleManagerIngest(req, res) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, managerCorsHeaders("POST, OPTIONS"));
+    res.end();
+    return;
+  }
+  if (req.method !== "POST") {
+    sendJson(res, 405, { ok: false, error: "method_not_allowed" });
+    return;
+  }
+  const auth = checkManagerAuth(req);
+  if (!auth.ok) {
+    sendJson(res, auth.error === "manager_key_not_configured" ? 503 : 401, {
+      ok: false,
+      error: auth.error,
+    });
+    return;
+  }
+
+  let raw;
+  try {
+    raw = await readBody(req);
+  } catch (e) {
+    sendJson(res, 413, { ok: false, error: "payload_too_large" });
+    return;
+  }
+  let input;
+  try {
+    input = JSON.parse(raw || "{}");
+  } catch (e) {
+    sendJson(res, 400, { ok: false, error: "invalid_json" });
+    return;
+  }
+
+  const result = ingestOrder(input);
+  if (!result.ok) {
+    sendJson(res, 400, { ok: false, error: result.error });
+    return;
+  }
+  sendJson(res, 200, { ok: true, order: result.order });
 }
 
 function serveStatic(req, res) {
@@ -352,6 +514,18 @@ const server = http.createServer(function (req, res) {
   }
   if (urlPath === "/api/order") {
     handleOrder(req, res);
+    return;
+  }
+  if (urlPath === "/api/manager/pending") {
+    handleManagerPending(req, res);
+    return;
+  }
+  if (urlPath === "/api/manager/ack") {
+    handleManagerAck(req, res);
+    return;
+  }
+  if (urlPath === "/api/manager/ingest") {
+    handleManagerIngest(req, res);
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {

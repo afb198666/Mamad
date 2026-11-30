@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مدیر لول کباب محمد اصفهانی</string>
+    <string name="listening_channel_name">دریافت سفارش</string>
+    <string name="alert_channel_name">هشدار سفارش جدید</string>
+    <string name="listening_notification_title">در حال دریافت سفارش</string>
+    <string name="listening_notification_text">اپ مدیر آماده دریافت سفارش مشتری است</string>
+    <string name="new_order_title">سفارش جدید</string>
+    <string name="btn_got_it">متوجه شدم</string>
+    <string name="btn_start">شروع گوش‌به‌زنگ</string>
+    <string name="btn_stop">توقف</string>
+    <string name="label_base_url">آدرس سرور (مثلاً http://192.168.1.10:3000)</string>
+    <string name="label_api_key">کلید مدیر</string>
+    <string name="status_idle">سرویس خاموش است</string>
+    <string name="status_running">سرویس فعال است — منتظر سفارش</string>
+    <string name="save_settings">ذخیره تنظیمات</string>
+</resources>

@@ -1,4 +1,5 @@
 const { SHOP_ID, ORDER_RC, postUpstream } = require("./_upstream");
+const { enqueueManagerOrder } = require("./_manager-inbox");
 
 function readJsonBody(req) {
   return new Promise(function (resolve, reject) {
@@ -95,6 +96,19 @@ module.exports = async function handler(req, res) {
       !!result0 &&
       result0.result === true &&
       Number(result0.status) === 200;
+
+    if (success) {
+      try {
+        await enqueueManagerOrder({
+          name: name,
+          phone: phone,
+          rep_desc: repDesc,
+          basket: cleanBasket,
+        });
+      } catch (e) {
+        // Manager notify must not break customer order success.
+      }
+    }
 
     return res.status(success ? 200 : 502).json({
       ok: success,

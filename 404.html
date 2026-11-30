@@ -2,8 +2,18 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      if (!/\.github\.io$/i.test(location.hostname)) return;
+      var repo = (location.pathname.split("/").filter(Boolean)[0] || "Mamad");
+      var basePath = "/" + repo + "/";
+      var b = document.createElement("base");
+      b.href = location.origin + basePath;
+      document.head.insertBefore(b, document.head.firstChild);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پیدا نشد | مامَد</title>
+  <title>پیدا نشد | لول کباب محمد اصفهانی</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800&display=swap" rel="stylesheet">
@@ -14,7 +24,8 @@
     <div class="wrap" style="max-width:560px;padding-top:80px">
       <div class="steel-bar" aria-hidden="true"></div>
       <h1>این صفحه نیست</h1>
-      <p class="lead">شاید لینک قدیمی باشد. برو منو یا خانه.</p>
+      <p class="lead">لینک درست سایت این است. اگر ۴۰۴ دیدی، همین را باز کن.</p>
+      <p class="lead" style="font-size:0.95rem;word-break:break-all"><a href="./">https://afb198666.github.io/Mamad/</a></p>
       <div class="hero-actions">
         <a class="btn btn-red btn-steel" href="index.html">خانه</a>
         <a class="btn btn-blue btn-steel" href="menu.html">منو</a>

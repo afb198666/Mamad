@@ -2,9 +2,22 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      if (!/\.github\.io$/i.test(location.hostname)) return;
+      var repo = (location.pathname.split("/").filter(Boolean)[0] || "Mamad");
+      var basePath = "/" + repo + "/";
+      var b = document.createElement("base");
+      b.href = location.origin + basePath;
+      document.head.insertBefore(b, document.head.firstChild);
+      if (location.pathname === "/" + repo) {
+        location.replace(basePath + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مامَد | سفارش غذا قبل از رسیدن</title>
-  <meta name="description" content="با مامَد قبل از رسیدن سفارش بده؛ وقتی می‌رسی غذا آماده‌ست. منوی جوان‌پسند، تحویل حضوری سریع.">
+  <title>لول کباب محمد اصفهانی | سفارش غذا قبل از رسیدن</title>
+  <meta name="description" content="با لول کباب محمد اصفهانی قبل از رسیدن سفارش بده؛ وقتی می‌رسی غذا آماده‌ست. منوی جوان‌پسند، تحویل حضوری سریع.">
   <meta name="theme-color" content="#2f5fe0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +34,7 @@
       <a class="brand" href="index.html">
         <span class="logo-mark" aria-hidden="true"></span>
         <span class="brand-text">
-          <strong>مامَد</strong>
+          <strong>لول کباب محمد اصفهانی</strong>
           <span>سفارش قبل از رسیدن</span>
         </span>
       </a>
@@ -58,7 +71,7 @@
           <div class="hero-panel-inner">
             <span class="chip-steel"><b>Ready</b> وقتی می‌رسی</span>
             <h2>الان سفارش بده</h2>
-            <p style="margin:0;color:var(--muted);font-weight:600">میانگین آماده‌سازی شعبه‌های مامَد</p>
+            <p style="margin:0;color:var(--muted);font-weight:600">میانگین آماده‌سازی شعبه‌های لول کباب محمد اصفهانی</p>
             <div class="eta-row">
               <div class="eta-card"><b>۱۲–۱۸ دقیقه</b><span>میانگین آماده‌سازی تا رسیدن تو</span></div>
             </div>
@@ -132,7 +145,7 @@
     <div class="steel-hairline" aria-hidden="true"></div>
     <div class="wrap footer-inner">
       <div>
-        <strong>مامَد</strong>
+        <strong>لول کباب محمد اصفهانی</strong>
         <p>وب‌اپ سفارش غذا قبل از رسیدن — آبی درباری روشن، طلایی و نقره‌ای براق.</p>
       </div>
       <div class="footer-col">
@@ -147,7 +160,7 @@
         <span>۱۰ تا ۲۳ · همه‌روزه</span>
       </div>
     </div>
-    <div class="wrap"><small>© مامَد</small></div>
+    <div class="wrap"><small>© لول کباب محمد اصفهانی</small></div>
   </footer>
   <script src="assets/js/app.js" defer></script>
 </body>

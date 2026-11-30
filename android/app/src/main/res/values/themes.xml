@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MamadManager" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/accent_dark</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="android:statusBarColor">@color/accent_dark</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Theme.MamadManager.Alert" parent="Theme.MamadManager">
+        <item name="android:windowBackground">@color/bg_alert</item>
+        <item name="android:statusBarColor">@color/bg_alert</item>
+        <item name="android:navigationBarColor">@color/bg_alert</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>

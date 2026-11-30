@@ -2,9 +2,22 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      if (!/\.github\.io$/i.test(location.hostname)) return;
+      var repo = (location.pathname.split("/").filter(Boolean)[0] || "Mamad");
+      var basePath = "/" + repo + "/";
+      var b = document.createElement("base");
+      b.href = location.origin + basePath;
+      document.head.insertBefore(b, document.head.firstChild);
+      if (location.pathname === "/" + repo) {
+        location.replace(basePath + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>منو | مامَد</title>
-  <meta name="description" content="منوی مامَد از ویترین رستوران: لقمه ۴ تا ۱۰ تکه، نوشابه، دوغ و آب معدنی.">
+  <title>منو | لول کباب محمد اصفهانی</title>
+  <meta name="description" content="منوی لول کباب محمد اصفهانی از ویترین رستوران: لقمه ۴ تا ۱۰ تکه، نوشابه، دوغ و آب معدنی.">
   <meta name="theme-color" content="#2f5fe0">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +32,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
         <span class="logo-mark" aria-hidden="true"></span>
-        <span class="brand-text"><strong>مامَد</strong><span>سفارش قبل از رسیدن</span></span>
+        <span class="brand-text"><strong>لول کباب محمد اصفهانی</strong><span>سفارش قبل از رسیدن</span></span>
       </a>
       <div class="header-actions">
         <nav class="nav" aria-label="اصلی">
@@ -69,7 +82,7 @@
   <footer class="footer">
     <div class="steel-hairline" aria-hidden="true"></div>
     <div class="wrap footer-inner">
-      <div><strong>مامَد</strong><p>منوی جوان‌پسند برای سفارش قبل از رسیدن.</p></div>
+      <div><strong>لول کباب محمد اصفهانی</strong><p>منوی جوان‌پسند برای سفارش قبل از رسیدن.</p></div>
       <div class="footer-col">
         <span class="footer-label">دسترسی</span>
         <a href="index.html">خانه</a>
@@ -80,7 +93,7 @@
         <a href="tel:+982191000000">۰۲۱-۹۱۰۰۰۰۰۰</a>
       </div>
     </div>
-    <div class="wrap"><small>© مامَد</small></div>
+    <div class="wrap"><small>© لول کباب محمد اصفهانی</small></div>
   </footer>
   <script src="assets/js/app.js" defer></script>
 </body>
