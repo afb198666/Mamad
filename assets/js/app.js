@@ -314,27 +314,40 @@
     syncCartUI();
   }
 
+  function parseMenuResponse(res) {
+    return res.text().then(function (text) {
+      var data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+      return { ok: res.ok, data: data };
+    });
+  }
+
   function loadLiveMenu() {
     if (menuRoot) menuRoot.innerHTML = '<p class="cart-empty">در حال دریافت منو از ویترین…</p>';
     if (homeRoot) homeRoot.innerHTML = '<p class="cart-empty">در حال دریافت پیشنهادها…</p>';
+
+    function applyOrThrow(out) {
+      if (!out.data || !out.data.ok || !Array.isArray(out.data.items)) {
+        throw new Error("menu_failed");
+      }
+      applyMenuData(out.data);
+    }
 
     return fetch(MENU_API + "?t=" + Date.now(), {
       method: "GET",
       headers: { Accept: "application/json" },
       cache: "no-store"
     })
-      .then(function (res) {
-        return res.text().then(function (text) {
-          var data = null;
-          try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
-          return { ok: res.ok, data: data };
-        });
-      })
-      .then(function (out) {
-        if (!out.data || !out.data.ok || !Array.isArray(out.data.items)) {
-          throw new Error("menu_failed");
-        }
-        applyMenuData(out.data);
+      .then(parseMenuResponse)
+      .then(applyOrThrow)
+      .catch(function () {
+        return fetch("assets/menu-live.json?t=" + Date.now(), {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          cache: "no-store"
+        })
+          .then(parseMenuResponse)
+          .then(applyOrThrow);
       })
       .catch(function () {
         menuReady = false;

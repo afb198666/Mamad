@@ -1,0 +1,101 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site + live menu snapshot
+        run: |
+          mkdir -p _site/assets
+          cp -r assets/* _site/assets/
+          cp index.html menu.html order.html about.html 404.html robots.txt sitemap.xml _site/
+          cp _headers .htaccess _site/ 2>/dev/null || true
+          node <<'NODE'
+          const https = require('https');
+          const fs = require('fs');
+          const SHOP = '61eb6208-60b9-43bc-9bc6-18e78f2d2a15';
+          const MEDIA = 'https://media.kamelapp.ir/download/';
+          const body = JSON.stringify({ p1001: SHOP, p1002: SHOP, RC: 'ba820b6427b7' });
+          const req = https.request({
+            hostname: 'kamelpardaz.ir',
+            path: '/engine/api/public/request',
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              Accept: 'application/json',
+              'User-Agent': 'MamadPagesBuild/1.0',
+              Origin: 'https://kamelapp.ir',
+              Referer: 'https://kamelapp.ir/',
+              'Content-Length': Buffer.byteLength(body),
+            },
+          }, (res) => {
+            let raw = '';
+            res.on('data', (c) => raw += c);
+            res.on('end', () => {
+              const j = JSON.parse(raw);
+              const r0 = j.result && j.result[0];
+              const cats = (r0 && Array.isArray(r0.data)) ? r0.data : [];
+              const categories = [];
+              const items = [];
+              for (const cat of cats) {
+                const catName = String(cat.category_name || '').trim() || 'سایر';
+                if (!categories.includes(catName)) categories.push(catName);
+                for (const p of (cat.products || [])) {
+                  if (Number(p.product_status) === 0) continue;
+                  const f = (p.feature && p.feature[0]) || {};
+                  const discount = Number(f.discount) || 0;
+                  const price = Math.round((Number(f.price) || 0) * (100 - discount) / 100 / 10);
+                  let img = '';
+                  if (p.media && typeof p.media === 'object') {
+                    const part = p.media.th2 || p.media.th1 || p.media.th3;
+                    if (part && part !== 'null') img = MEDIA + part;
+                  } else if (p.image && p.image !== 'null') img = MEDIA + p.image;
+                  if (p.id && p.name) {
+                    items.push({
+                      id: String(p.id),
+                      name: String(p.name).trim(),
+                      cat: catName,
+                      desc: String(p.description || '').trim(),
+                      price,
+                      img,
+                      hot: Number(p.isbookmark) === 1,
+                    });
+                  }
+                }
+              }
+              const out = { ok: true, categories, items, generatedAt: new Date().toISOString() };
+              fs.writeFileSync('_site/assets/menu-live.json', JSON.stringify(out));
+              console.log('menu items', items.length);
+            });
+          });
+          req.on('error', (e) => { console.error(e); process.exit(1); });
+          req.write(body);
+          req.end();
+          NODE
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

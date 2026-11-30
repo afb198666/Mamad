@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "categories": [
+    "لول کباب",
+    "خاص"
+  ],
+  "items": [
+    {
+      "id": "2c8dac69-04ba-5447-8f5e-fcfe10e8e137",
+      "name": "لقمه ۴ تکه",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 450000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/579ce31c-a03b-4881-9a60-0ed695dc8983_300.png",
+      "hot": false
+    },
+    {
+      "id": "49e3b7f6-9208-5c28-896f-1f3b4717d50e",
+      "name": "لقمه ۶ تکه",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 550000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/93f81c29-c832-4305-8f6d-4b46ea949b28_300.png",
+      "hot": false
+    },
+    {
+      "id": "cacb343d-f06d-5d87-8791-a6f81630f1bc",
+      "name": "دنبه",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 50000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "3ef9d621-e5db-5454-a812-43a0c872c387",
+      "name": "لیموناد شیشه",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 100000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/48b2bd06-6df3-4d13-8137-98c263f01c3d_300.png",
+      "hot": false
+    },
+    {
+      "id": "a040076e-49b6-5e65-9bb7-af78d60b50bf",
+      "name": "نوشابه مشکی شیشه ای",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 100000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/1cdd978d-bd21-408f-b6ce-a4684a6cb00d_300.png",
+      "hot": false
+    },
+    {
+      "id": "40771457-aab5-528d-936c-118e124b6602",
+      "name": "نوشابه زرد شیشه ای",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 100000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/a1d902b4-c06d-496b-a78b-37c782facd67_300.png",
+      "hot": true
+    },
+    {
+      "id": "6ef75cca-276b-5819-ba9f-c28f5218c547",
+      "name": "دوغ آبعلی شیشه ای",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 100000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/c1f717f7-95cc-415c-89e4-5e597ac0c5fa_300.png",
+      "hot": false
+    },
+    {
+      "id": "1649430d-8d44-5a92-9d9e-0ac367798b12",
+      "name": "آب معدنی کوچک",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 25000,
+      "img": "https://media.kamelapp.ir/download/store_312/product/da815fd6-6ad8-4408-828f-462d0118636e_300.png",
+      "hot": false
+    },
+    {
+      "id": "8ae6c344-e063-5caa-9f8b-35e428ba7c4d",
+      "name": "تکه اضافه",
+      "cat": "لول کباب",
+      "desc": "",
+      "price": 50000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "8add39ba-4b38-574d-b88d-4110da1727f1",
+      "name": "لقمه ۵ تکه",
+      "cat": "خاص",
+      "desc": "",
+      "price": 500000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "93db3a6e-376f-5ae7-a894-b2d03389732c",
+      "name": "لقمه ۷ تکه",
+      "cat": "خاص",
+      "desc": "",
+      "price": 600000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "ab8b041e-e363-5df7-953b-1d0e48f9b9f6",
+      "name": "لقمه ۸ تکه",
+      "cat": "خاص",
+      "desc": "",
+      "price": 650000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "6ea8b0b5-68eb-5750-8681-b0fd66021b2d",
+      "name": "لقمه ۹ تکه",
+      "cat": "خاص",
+      "desc": "",
+      "price": 700000,
+      "img": "",
+      "hot": false
+    },
+    {
+      "id": "6250ae86-f277-573c-a2ae-3986f7a66fdf",
+      "name": "لقمه ۱۰ تکه",
+      "cat": "خاص",
+      "desc": "",
+      "price": 750000,
+      "img": "",
+      "hot": false
+    }
+  ],
+  "generatedAt": "2026-11-30T23:02:44.714Z"
+}
